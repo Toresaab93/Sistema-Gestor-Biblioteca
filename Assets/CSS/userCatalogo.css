@@ -1,0 +1,405 @@
+/* =======================================================
+   1. IMPORTACIONES Y VARIABLES GLOBALES
+   ======================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    /* --- Colores de la Sidebar y Cuerpo Base --- */
+    --body-color: #F3F5F9;
+    --sidebar-color: #FFF;
+    --primary-color: #695CFE;
+    --primary-color-light: #F6F5FF;
+    --toggle-color: #DDD;
+    --text-color: #707070;
+
+    /* --- Colores Específicos del Dashboard --- */
+    --dash-card-bg: #ffffff;
+    --dash-text-dark: #2B3674;
+    --dash-text-light: #A3AED0;
+    --dash-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+    --dash-border: 1px solid rgba(0,0,0,0.02);
+
+    /* --- Transiciones --- */
+    --tran-02: all 0.2s ease;
+    --tran-03: all 0.3s ease;
+    --tran-04: all 0.4s ease;
+    --tran-05: all 0.5s ease;
+}
+
+/* =======================================================
+   2. VARIABLES MODO OSCURO (DARK MODE)
+   ======================================================= */
+body.dark {
+    /* --- Sidebar y Cuerpo Base Oscuro --- */
+    --body-color: #18191a;
+    --sidebar-color: #242526;
+    --primary-color: #3a3b3c;
+    --primary-color-light: #3a3b3c;
+    --toggle-color: #fff;
+    --text-color: #ccc;
+
+    /* --- Dashboard Oscuro --- */
+    --dash-card-bg: #242526;
+    --dash-text-dark: #E4E6EB;
+    --dash-text-light: #B0B3B8;
+    --dash-shadow: 0px 4px 20px rgba(0, 0, 0, 0.4);
+    --dash-border: 1px solid rgba(255,255,255,0.05);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--body-color);
+    transition: var(--tran-05);
+}
+
+/* =======================================================
+   3. ESTILOS DE LA SIDEBAR
+   ======================================================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    padding: 10px 14px;
+    background: var(--sidebar-color);
+    transition: var(--tran-05);
+    z-index: 100;
+    white-space: nowrap;
+}
+
+.sidebar.close {
+    width: 88px;
+}
+
+/* Textos generales */
+.sidebar .text {
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 1;
+    color: var(--text-color);
+    transition: var(--tran-03);
+}
+
+.sidebar.close .text {
+    opacity: 0;
+}
+
+/* Header / Logo */
+.sidebar header { position: relative; }
+.sidebar header .image-text { display: flex; align-items: center; }
+.sidebar header .image { min-width: 60px; display: flex; align-items: center; justify-content: center; }
+.sidebar header .image img { width: 40px; border-radius: 6px; }
+header .image-text .header-text { display: flex; flex-direction: column; }
+.header-text .name { font-weight: 600; }
+.header-text .Profession { margin-top: -2px; }
+
+/* Toggle Button (Flecha) */
+.sidebar header .toggle {
+    position: absolute;
+    top: 50%;
+    right: -25px;
+    transform: translateY(-50%) rotate(180deg);
+    height: 25px;
+    width: 25px;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--sidebar-color);
+    font-size: 22px;
+    transition: var(--tran-05);
+    cursor: pointer;
+}
+.sidebar.close header .toggle { transform: translateY(-50%) rotate(0deg); }
+body.dark .sidebar header .toggle { color: var(--text-color); }
+
+/* --- SECCIÓN BUSCADOR (CORREGIDA) --- */
+.sidebar .menu {
+    margin-top: 35px;
+}
+
+.sidebar .search-box {
+    border-radius: 6px;
+    background-color: var(--primary-color-light);
+    cursor: pointer;
+    transition: var(--tran-05);
+}
+
+.search-box input {
+    height: 100%;
+    width: 100%;
+    outline: none;
+    border: none;
+    /* !important asegura que no se ponga blanco por defecto */
+    background-color: var(--primary-color-light) !important; 
+    color: var(--text-color) !important;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 500;
+    transition: var(--tran-05);
+}
+
+/* ESTO FALTABA: Ocultar el input cuando la barra está cerrada */
+.sidebar.close .search-box input {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Links del Menú */
+.sidebar li {
+    height: 50px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.sidebar li a {
+    list-style: none;
+    height: 100%;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--tran-03);
+}
+
+.sidebar .icon {
+    min-width: 60px;
+    border-radius: 6px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-color);
+    transition: var(--tran-02);
+}
+
+/* Hover Effects */
+.sidebar li a:hover { background-color: var(--primary-color); }
+.sidebar li a:hover .icon, .sidebar li a:hover .text { color: var(--sidebar-color); }
+body.dark .sidebar li a:hover .icon, body.dark .sidebar li a:hover .text { color: var(--text-color); }
+
+
+/* =======================================================
+   4. MENÚ INFERIOR (MODO OSCURO + LOGOUT)
+   ======================================================= */
+.sidebar .menu-bar {
+    height: calc(100% - 50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-bar .mode {
+    border-radius: 6px;
+    background-color: var(--primary-color-light);
+    position: relative;
+    transition: var(--tran-05);
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+}
+
+.menu-bar .mode .moon-sun {
+    height: 50px;
+    width: 60px;
+    display: flex;
+    align-items: center;
+}
+.menu-bar .mode i { position: absolute; transition: var(--tran-03); }
+.menu-bar .mode i.sun { opacity: 0; }
+body.dark .menu-bar .mode i.sun { opacity: 1; }
+body.dark .menu-bar .mode i.moon { opacity: 0; }
+
+.menu-bar .mode .toggle-switch {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background-color: var(--primary-color-light);
+    transition: var(--tran-05);
+    cursor: pointer;
+    z-index: 9999;
+    pointer-events: auto; 
+}
+
+.toggle-switch .switch {
+    position: relative;
+    height: 22px;
+    width: 44px;
+    border-radius: 25px;
+    background: var(--toggle-color);
+    transition: var(--tran-05);
+    pointer-events: none; 
+}
+
+.switch::before {
+    content: '';
+    position: absolute;
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    background: var(--sidebar-color);
+    transition: var(--tran-03);
+}
+
+body.dark .switch::before { left: 24px; }
+body.dark .switch { background-color: var(--primary-color); }
+
+/* =======================================================
+   5. ESTRUCTURA PRINCIPAL (HOME)
+   ======================================================= */
+.home {
+    position: relative;
+    left: 250px;
+    width: calc(100% - 250px);
+    background-color: var(--body-color);
+    transition: var(--tran-05);
+    padding: 20px 40px;
+    min-height: 100vh;
+}
+
+.sidebar.close ~ .home {
+    left: 88px;
+    width: calc(100% - 88px);
+}
+
+.home .text {
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--text-color);
+    padding-bottom: 20px;
+    display: block;
+}
+
+/* =======================================================
+   6. ESTILOS DEL DASHBOARD & CATÁLOGO
+   ======================================================= */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dash-text-dark);
+}
+
+.search-container {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background-color: var(--dash-card-bg);
+    color: var(--dash-text-dark);
+    font-size: 15px;
+    outline: none;
+    box-shadow: var(--dash-shadow);
+    transition: var(--tran-03);
+}
+.search-input:focus { border-color: var(--primary-color); }
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.book-card {
+    background-color: var(--dash-card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--dash-shadow);
+    transition: transform 0.3s ease;
+    border: var(--dash-border);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.book-card:hover { transform: translateY(-8px); }
+
+.book-cover {
+    height: 140px;
+    background: linear-gradient(135deg, var(--primary-color-light) 0%, #eef2ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 50px;
+}
+
+.book-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.book-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dash-text-dark);
+    margin-bottom: 5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 13px;
+    color: var(--dash-text-light);
+    margin-bottom: 15px;
+}
+
+.book-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-available { background-color: rgba(76, 175, 80, 0.1); color: #4CAF50; }
+.status-out { background-color: rgba(244, 67, 54, 0.1); color: #F44336; }
+
+.book-year {
+    font-size: 12px;
+    color: var(--dash-text-light);
+}

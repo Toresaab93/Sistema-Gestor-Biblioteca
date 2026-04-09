@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+.form-prestamo {
+    background-color: var(--sidebar-color); 
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 20px auto; 
+    border: 1px solid var(--toggle-color); 
+    transition: var(--tran-05); 
+}
+
+.form-prestamo h3 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+/* --- Grupos de Inputs --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 15px;
+    transition: var(--tran-03);
+}
+
+/* --- Selects e Inputs --- */
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    outline: none;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+    
+    /* Usamos las variables de tu inicio.css */
+    background-color: var(--primary-color-light); 
+    color: var(--text-color);
+    border: 1px solid transparent;
+    transition: var(--tran-03);
+}
+
+/* Efecto al hacer clic en el input */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(105, 92, 254, 0.2); /* Sutil brillo morado */
+}
+
+/* --- Botón de Prestar --- */
+.btn-prestar {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+  
+    background-color: var(--primary-color);
+    color: var(--sidebar-color); 
+    transition: var(--tran-03);
+}
+
+.btn-prestar:hover {
+    opacity: 0.9;
+    transform: translateY(-2px); 
+}
+
+.btn-prestar i {
+    font-size: 20px;
+}
+
+
+.text-historial {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin: 40px 0 15px 40px; 
+    transition: var(--tran-03);
+}
+
+.table-container {
+    margin: 0 40px 40px 40px; 
+    overflow-x: auto;
+    border-radius: 12px;
+    background-color: var(--sidebar-color);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    transition: var(--tran-05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--primary-color-light);
+    color: var(--text-color);
+}
+
+table th {
+    background-color: var(--primary-color-light);
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+table tr:hover {
+    background-color: var(--primary-color-light);
+}
+
+@media (max-width: 768px) {
+    .form-prestamo {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    .table-container {
+        margin: 0 20px 40px 20px;
+    }
+    
+    .home .text {
+        padding: 8px 20px;
+    }
+}

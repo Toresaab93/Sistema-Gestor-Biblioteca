@@ -1,0 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,500;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+
+
+    font-family: 'Poppins', 'sans-serif';
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+
+    --body-color: #E4E9F7; 
+    --sidebar-color: #FFF;
+    --primary-color: #695CFE;
+    --primary-color-light: #F6F5FF;
+    --toogle-color: #DDD;
+    --text-color: #707070;
+
+    --tran-02: all 0.2s ease;
+    --tran-03: all 0.3a ease;
+    --tran-04: all 0.4s ease;
+    --tran-05: all 0.5s ease;
+
+}
+
+body{
+
+    height: 100vh;
+    background: var(--body-color);
+    transition: var(--tran-05);
+}
+
+body.dark{
+ --body-color: #18191A; 
+    --sidebar-color: #242526;
+    --primary-color: #3A3b3C;
+    --primary-color-light: #3A3B3C;
+    --toogle-color: #FFF;
+    --text-color: #ccc;
+
+}
+/*==== SIDEBAR ====*/
+.sidebar{
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    padding: 10px 14px;
+    background: var(--sidebar-color);
+    transition: var(--tran-05);
+    white-space: nowrap;
+    opacity: 1;
+    z-index: 100;
+}
+
+.sidebar.close{
+
+    width: 88px;
+
+}
+/*==== Reusable css ====*/
+
+.sidebar .text{
+
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.sidebar.close .text{
+
+    opacity: 0;
+
+}
+
+.sidebar .image{
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar li{
+
+    height: 50px;
+    margin-top: 10px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar li .icon{
+
+    font-size: 20px;
+
+}
+
+.sidebar li .icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    font-size: 20px;
+}
+
+.sidebar li .icon,
+.sidebar li .text{
+
+    color: var(--text-color);
+    transition: var(--tran-02);
+}
+
+.sidebar header{
+
+    position: relative;
+
+}
+
+.sidebar .image-text img{
+
+    width: 40;
+    border-radius: 6px;
+}
+
+.sidebar header .image-text{
+
+    display: flex;
+    align-items: center;
+}
+
+header .image-text .header-text{
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.header-text .name{
+
+   font-weight: 600; 
+
+}
+
+.header-text .Profession{
+
+    margin-top: -2px;
+
+}
+
+.sidebar header .toggle{
+
+    position: absolute;
+    top: 50%;
+    right: -25px;
+    transform: translateY(-50%) rotate(180deg);
+    height: 25px;
+    width: 25px;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--sidebar-color);
+    font-size: 22px;
+    transition: var(--tran-03);
+}
+
+.sidebar.close header .toggle{
+    transform: translateY(-50%);
+}
+
+body.dark .sidebar header .toggle{
+
+    color: var(--text-color);
+}
+
+.sidebar .menu{
+    margin-top: 35px;
+}
+
+.sidebar .search-box{
+    background: var(--primary-color-light);
+    border-radius: 6px;
+    transition: var(--tran-05);
+}
+
+.search-box input{
+    height: 100%;
+    width: 100%;
+    outline: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    background: var(--primary-color-light);
+    transition: var(--tran-05);
+}
+
+.sidebar li a{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: var(--tran-04);
+}
+
+.sidebar li a:hover{
+
+    background: var(--primary-color);
+}
+
+.sidebar li a:hover .icon,
+.sidebar li a:hover .text{
+
+    color: var(--sidebar-color);
+}
+
+body.dark .sidebar li a:hover .icon,
+body.dark .sidebar li a:hover .text{
+
+    color: var(--sidebar-color);
+}
+
+.sidebar .menu-bar{
+    height: calc(100% - 50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-bar .mode{
+    position: relative;
+    border-radius: 6px;
+    background: var(--primary-color-light);
+}
+
+.menu-bar .mode .moon-sun{
+
+    height: 50px;
+    width: 60px;
+    display: flex;
+    align-items: center;
+
+}
+
+.menu-bar .mode i{
+
+    position: absolute;
+    transition: var(--tran-03);
+}
+
+.menu-bar .mode i.sun{
+
+    opacity: 0;
+
+}
+
+body.dark .menu-bar .mode i.sun{
+    opacity: 1;
+}
+
+body.dark .menu-bar .mode i.moon{
+    opacity: 0;
+}
+
+.menu-bar .mode .toggle-switch{
+    position: absolute;
+    right: 0;
+    display: flex;
+   align-items: center;
+   justify-content: center;
+    height: 100%;
+   min-width: 60px;
+    cursor: pointer;
+    border-radius: 6px;
+    background: var(--primary-color-light);
+    transition: var(--tran-05);
+}
+
+.toggle-switch  .switch{
+
+    position: relative;
+    height: 22px;
+    width: 44px;
+    border-radius: 25px;
+    background: var(--toogle-color);
+
+}
+
+.switch::before{
+    content: '';
+    position: absolute;
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    background: var(--sidebar-color);
+    transition: var(--tran-03);
+}
+
+body.dark .switch::before{
+
+    left: 24px;
+}
+
+.home{
+    position: relative;
+    height: 100vh;
+    left: 250px;
+    width: calc(100% - 250px);
+    background: var(--body-color);
+    transition: var(--tran-05);
+}
+
+.home .text{
+
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--text-color);
+    padding: 8px 40px;
+}
+
+.sidebar.close ~ .home{
+    left: 88px;
+    width: calc(100% - 88px);
+}
+
+
+/* ======================================
+   Tipografía y contenedor principal
+   ====================================== */
+body, .dashboard-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 20px;
+}
+
+/* ======================================
+   Tarjetas generales
+   ====================================== */
+.card {
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, background 0.3s, color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* ======================================
+   Tipografía interna de tarjetas
+   ====================================== */
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.card p {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #555;
+}
+
+
+.card.usuarios {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+}
+
+
+.card.libros.verde { background-color: #e0f8e9; }
+.card.libros.amarillo { background-color: #fff8e0; }
+.card.libros.rojo { background-color: #fde0e0; }
+
+
+.card.prestamos {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #fff;
+}
+
+.charts-wrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.chart-container {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  width: 300px;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chart-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ======================================
+   Media queries para responsividad
+   ====================================== */
+@media (max-width: 768px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+  .chart-container {
+    width: 90%;
+  }
+}
+
+
+:root {
+    --dash-bg: #F3F5F9;
+    --dash-card-bg: #ffffff;
+    --dash-text-dark: #2B3674;
+    --dash-text-light: #A3AED0;
+    --dash-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+}
+
+
+body.dark {
+    --dash-bg: #18191a;       
+    --dash-card-bg: #242526;  
+    --dash-text-dark: #E4E6EB;
+    --dash-text-light: #B0B3B8;
+    --dash-shadow: 0px 4px 20px rgba(0, 0, 0, 0.4); 
+}
+
+
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dash-text-dark);
+}
+
+/* --- GRID DE TARJETAS SUPERIORES --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: var(--dash-card-bg);
+    border-radius: 20px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: var(--dash-shadow);
+    transition: transform 0.2s ease;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.icon-books { background-color: #FFF6E8; color: #FF9F43; } 
+.icon-users { background-color: #E6F7FF; color: #1890FF; } 
+.icon-loans { background-color: #FFF1F0; color: #F5222D; } 
+
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-info span {
+    font-size: 14px;
+    color: var(--dash-text-light);
+    font-weight: 500;
+}
+
+.stat-info h3 {
+    font-size: 28px;
+    color: var(--dash-text-dark);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 25px;
+}
+
+
+@media (max-width: 1000px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    background-color: var(--dash-card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--dash-shadow);
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dash-text-dark);
+    margin: 0;
+}
+
+.chart-badge {
+    background-color: #F4F7FE;
+    color: #4318FF;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chart-body {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
